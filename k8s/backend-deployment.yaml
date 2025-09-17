@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: backend
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: backend
@@ -14,27 +14,28 @@ spec:
     spec:
       containers:
       - name: backend
-        image: abdulzaheersha/demo-backend:latest
-        env:
-          - name: DB_HOST
-            value: "mysql"
-          - name: DB_USER
-            value: "root"
-          - name: DB_PASS
-            value: "root"
-          - name: DB_NAME
-            value: "testdb"
+        image: abdulzaheersha/backend:latest
+        imagePullPolicy: IfNotPresent   # <--- add this line here
         ports:
-          - containerPort: 5000
+        - containerPort: 5000
+        env:
+        - name: DB_HOST
+          value: mysql-service
+        - name: DB_USER
+          value: root
+        - name: DB_PASSWORD
+          value: yourpassword
+        - name: DB_NAME
+          value: testdb
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: backend
+  name: backend-service
 spec:
-  type: ClusterIP
   selector:
     app: backend
   ports:
     - port: 5000
       targetPort: 5000
+  type: ClusterIP
