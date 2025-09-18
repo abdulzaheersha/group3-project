@@ -15,7 +15,7 @@ spec:
       containers:
       - name: backend
         image: abdulzaheersha/backend:latest
-        imagePullPolicy: IfNotPresent   # <--- add this line here
+        imagePullPolicy: IfNotPresent   
         ports:
         - containerPort: 5000
         env:

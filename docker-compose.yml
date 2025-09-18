@@ -19,7 +19,7 @@ services:
     environment:
       DB_HOST: db
       DB_USER: root
-      DB_PASSWORD: root   # ✅ changed from DB_PASS
+      DB_PASSWORD: root   
       DB_NAME: testdb
     depends_on:
       - db
